@@ -10,6 +10,39 @@ assistant wait for an admin's approval unless that is turned off.
 
 MCP server address: `https://app.onmynod.com/mcp`
 
+## What you can ask
+
+- "Which accounts are connected to OnMyNod?"
+- "Post my latest upload to YouTube and TikTok tomorrow at 9:00, title 'Ice ship'."
+- "Which posts are still waiting for approval?"
+- "Did yesterday's Instagram post go out? Retry it if it failed."
+- "Move Friday's post to Saturday at 18:00."
+
+Before posting, the assistant runs a dry run and shows you the accounts, texts, time and whether the post will wait
+for approval; it posts only after you confirm.
+
+## Tools
+
+| Tool | What it does | Kind |
+|---|---|---|
+| `get_workspace` | Workspace name, time zone and whether posts wait for approval | read |
+| `list_accounts` | Connected social accounts | read |
+| `get_account_options` | Live posting options for one account (for example TikTok's allowed privacy levels) | read |
+| `list_media` | Files already uploaded and ready to post | read |
+| `create_upload` / `complete_upload` | Upload a file (the client sends the bytes with an HTTP PUT), then check it | write |
+| `create_post` | Post or schedule an uploaded video to one or more accounts; `dry_run` checks without posting | write |
+| `list_posts` / `get_post` | Posts and the status and link of each delivery | read |
+| `reschedule_post` | Move a post that has not started publishing | write |
+| `cancel_delivery` | Cancel one delivery before or while it publishes | destructive |
+| `retry_delivery` | Queue a failed or canceled delivery again | write |
+| `list_events` | Activity log of the workspace or of one post | read |
+
+There are no tools to approve, reject or delete posts: those stay with the people in your workspace.
+
+**Limitations.** claude.ai and ChatGPT cannot send a file's bytes themselves, so there you upload the video in OnMyNod
+(or with the command line below) and then ask the assistant to post it. Claude Code, Codex and the command line can
+upload directly. Posting needs at least one connected account in OnMyNod.
+
 ## Claude Code
 
 ```bash
