@@ -1,0 +1,12 @@
+{
+  "name": "onmynod",
+  "owner": { "name": "OnMyNod" },
+  "description": "OnMyNod plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "onmynod",
+      "source": "./plugin",
+      "description": "Post videos to YouTube, Instagram, Facebook and TikTok with an approval step."
+    }
+  ]
+}

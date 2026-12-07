@@ -1,0 +1,23 @@
+{
+  "name": "onmynod",
+  "version": "0.1.0",
+  "description": "Post videos to YouTube, Instagram, Facebook and TikTok with OnMyNod: upload, schedule, follow publishing, with an approval step.",
+  "author": { "name": "OnMyNod" },
+  "homepage": "https://onmynod.com",
+  "keywords": ["video", "social media", "youtube", "tiktok", "instagram", "facebook", "scheduling"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "OnMyNod API key",
+      "description": "Create one in OnMyNod under Settings → API keys (starts with omn_). Stored in your system keychain.",
+      "sensitive": true,
+      "required": true
+    },
+    "server_url": {
+      "type": "string",
+      "title": "OnMyNod address",
+      "description": "Leave as is unless you use another OnMyNod server.",
+      "default": "https://app.onmynod.com"
+    }
+  }
+}

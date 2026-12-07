@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "onmynod": {
+      "type": "http",
+      "url": "https://app.onmynod.com/mcp",
+      "bearer_token_env_var": "ONMYNOD_API_KEY"
+    }
+  }
+}
