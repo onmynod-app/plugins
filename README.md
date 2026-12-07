@@ -30,11 +30,11 @@ for approval; it posts only after you confirm.
 | `get_account_options` | Live posting options for one account (for example TikTok's allowed privacy levels) | read |
 | `list_media` | Files already uploaded and ready to post | read |
 | `create_upload` / `complete_upload` | Upload a file (the client sends the bytes with an HTTP PUT), then check it | write |
-| `create_post` | Post or schedule an uploaded video to one or more accounts; `dry_run` checks without posting | write |
+| `create_post` | Post or schedule an uploaded video to one or more accounts; `dry_run` checks without posting | destructive |
 | `list_posts` / `get_post` | Posts and the status and link of each delivery | read |
 | `reschedule_post` | Move a post that has not started publishing | write |
 | `cancel_delivery` | Cancel one delivery before or while it publishes | destructive |
-| `retry_delivery` | Queue a failed or canceled delivery again | write |
+| `retry_delivery` | Queue a failed or canceled delivery again | destructive |
 | `list_events` | Activity log of the workspace or of one post | read |
 
 There are no tools to approve, reject or delete posts: those stay with the people in your workspace.
