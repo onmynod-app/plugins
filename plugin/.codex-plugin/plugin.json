@@ -1,7 +1,7 @@
 {
   "name": "onmynod",
-  "version": "0.1.0",
-  "description": "Post videos to YouTube, Instagram, Facebook and TikTok with OnMyNod: upload, schedule, follow publishing, with an approval step.",
+  "version": "0.2.0",
+  "description": "Post videos, photos and text to YouTube, TikTok, Instagram, Facebook, Threads, Bluesky and Mastodon with OnMyNod: upload, schedule, follow publishing, with an approval step.",
   "author": { "name": "OnMyNod" },
   "homepage": "https://onmynod.com",
   "skills": "./skills/",

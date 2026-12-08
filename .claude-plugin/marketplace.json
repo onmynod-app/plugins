@@ -6,7 +6,7 @@
     {
       "name": "onmynod",
       "source": "./plugin",
-      "description": "Post videos to YouTube, Instagram, Facebook and TikTok with an approval step."
+      "description": "Post videos, photos and text to YouTube, TikTok, Instagram, Facebook, Threads, Bluesky and Mastodon with an approval step."
     }
   ]
 }
