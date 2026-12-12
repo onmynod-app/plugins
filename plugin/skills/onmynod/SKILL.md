@@ -1,6 +1,6 @@
 ---
 name: onmynod
-description: Publish or schedule videos, photos and text posts on YouTube, TikTok, Instagram, Facebook, Threads, Bluesky and Mastodon through OnMyNod, and check how those posts are doing. Use when the user wants to post, schedule, reschedule, cancel or check a post with OnMyNod, or upload a video or photo to it. Not for editing videos or for platforms OnMyNod does not support.
+description: Publish or schedule videos, photos and text posts on YouTube, TikTok, Instagram, Facebook, Threads, Bluesky and Mastodon through OnMyNod, and check how those posts are doing. Use when the user wants to post, schedule, reschedule, edit before it goes out, cancel or check a post with OnMyNod, add an uploaded YouTube video to a playlist, or upload a video or photo to it. Not for editing videos or for platforms OnMyNod does not support.
 ---
 
 # Posting with OnMyNod
@@ -38,7 +38,10 @@ step. You reach it through the `onmynod` MCP tools, or the `onmynod` command lin
 4. For TikTok, call `get_account_options` first: `privacy` lists the allowed visibility values and is required;
    `comment_disabled`/`duet_disabled`/`stitch_disabled` say what cannot be allowed; `max_seconds` caps the length.
 5. `create_post` with `dry_run: true` → show the plan → on confirmation, `create_post` again without `dry_run`.
-6. Follow up with `get_post` (statuses: `waiting_approval`, `queued`, `publishing`, `published`, `scheduled` (handed
+6. To change a post before it goes out, use `edit_delivery` on each delivery (`target_id` from `get_post`): `text`,
+   `title` (YouTube), `playlist` (YouTube). It works only while the delivery is `queued` or `waiting_approval`; show
+   the user the new text first. An approved post can only be changed by an admin in the web app.
+7. Follow up with `get_post` (statuses: `waiting_approval`, `queued`, `publishing`, `published`, `scheduled` (handed
    to the platform's own scheduler), `manual` (the user posts it by hand), `failed`, `canceled`). Published deliveries
    carry the post `url`. When the user says they posted a `manual` delivery, record it with `mark_posted`.
 
@@ -55,11 +58,19 @@ step. You reach it through the `onmynod` MCP tools, or the `onmynod` command lin
   workspace time zone and say the time back to them. Omit `scheduled_at` to post right away.
 - Per-account fields: `title` (YouTube, TikTok), `text` (description or caption), `options`:
   - YouTube: `privacy` (`public`, `unlisted`, `private`; default public), `tags`, `category`, `kids`, `notify`,
-    `playlist`.
+    `playlist` (an id from `get_account_options` → `playlists`; `list_accounts` shows the account's
+    `default_playlist`, which the web app picks first: use it unless the user wants another).
   - TikTok: `privacy` (required), `comment`, `duet`, `stitch` (true allows them), `commercial` with `brand_own` /
     `brand_third`, `mode` (`direct` or `draft`).
   - Mastodon: `visibility` (`public`, `unlisted`, `private`).
   - Facebook, Instagram, Threads, Bluesky: no options.
+- `thumbnail_id` (a ready `image` file, JPG or PNG) is the video's cover: the YouTube thumbnail and the Instagram /
+  Facebook Reel cover. If a platform turns the cover down the video still goes out, and the delivery's note says so.
+- Hashtags: no spaces inside (`#solarpower`, not `#solar power`: a space ends the tag on every platform). The dry run
+  lists such tags in each target's `warnings`; fix them before posting. Instagram is lowering its limit to 5 hashtags
+  per caption: the dry run warns above 5 (over 30 is refused), so suggest keeping the 5 that matter most.
+- `add_to_playlist` puts a YouTube video OnMyNod already uploaded (`published` or `scheduled`) into one of the
+  channel's playlists; `added: false` means it was already there.
 - Set `ai_generated: true` when the content is AI-generated; platforms label it.
 - `reschedule_post` works only before publishing starts. `cancel_delivery` stops one account's delivery; anything
   already published stays on the platform. `retry_delivery` publishes again: confirm with the user first.
@@ -77,6 +88,8 @@ onmynod post clip.mp4 --to youtube --title "…" --text "…" --option privacy=p
 onmynod post --photo a.jpg --alt "…" --to bluesky --text "…" --dry-run --json
 onmynod post --to threads --text "…" --thread "…" --dry-run --json
 onmynod status POST_ID --json
+onmynod edit POST_ID --target TARGET_ID --text "…" --json
+onmynod playlist-add POST_ID PLAYLIST_ID --target TARGET_ID --json
 ```
 
 The CLI reads the key from `ONMYNOD_API_KEY` or from `onmynod login` (which the user runs themselves).

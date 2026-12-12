@@ -36,6 +36,8 @@ for approval; it posts only after you confirm.
 | `reschedule_post` | Move a post that has not started publishing | write |
 | `cancel_delivery` | Cancel one delivery before or while it publishes | destructive |
 | `retry_delivery` | Queue a failed or canceled delivery again | destructive |
+| `edit_delivery` | Change a delivery's text, title or YouTube playlist before it is sent | write |
+| `add_to_playlist` | Add a YouTube video OnMyNod already uploaded to one of the channel's playlists | write |
 | `mark_posted` | Record that a delivery to an account posted by hand was posted | write |
 | `list_events` | Activity log of the workspace or of one post | read |
 
