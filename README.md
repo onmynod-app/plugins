@@ -6,14 +6,16 @@ server plus a skill that teaches the assistant how to post safely (a dry run fir
 
 You need an OnMyNod account. Assistants work with a member's permissions in one workspace: they can upload, post,
 schedule and check posts, but they cannot approve posts, change settings or manage members. Posts made through an
-assistant wait for an admin's approval unless that is turned off.
+assistant wait for an admin's approval unless that is turned off. Posts to YouTube always wait: you approve each one
+yourself in the OnMyNod web app before anything reaches YouTube (YouTube's API policies require it), and the assistant
+sees only your YouTube account's name, nothing read from YouTube.
 
 MCP server address: `https://app.onmynod.com/mcp`
 
 ## What you can ask
 
 - "Which accounts are connected to OnMyNod?"
-- "Post my latest upload to YouTube and TikTok tomorrow at 9:00, title 'Ice ship'."
+- "Post my latest upload to YouTube and TikTok tomorrow at 9:00, title 'Ice ship'." (YouTube waits for your approval in the app)
 - "Post these two photos to Bluesky and Instagram with the caption 'New colours'."
 - "Which posts are still waiting for approval?"
 - "Did yesterday's Instagram post go out? Retry it if it failed."
@@ -36,8 +38,7 @@ for approval; it posts only after you confirm.
 | `reschedule_post` | Move a post that has not started publishing | write |
 | `cancel_delivery` | Cancel one delivery before or while it publishes | destructive |
 | `retry_delivery` | Queue a failed or canceled delivery again | destructive |
-| `edit_delivery` | Change a delivery's text, title or YouTube playlist before it is sent | destructive |
-| `add_to_playlist` | Add a YouTube video OnMyNod already uploaded to one of the channel's playlists | write |
+| `edit_delivery` | Change a delivery's text or title before it is sent (YouTube: only until you approve it) | destructive |
 | `mark_posted` | Record that a delivery to an account posted by hand was posted | write |
 | `list_events` | Activity log of the workspace or of one post | read |
 
